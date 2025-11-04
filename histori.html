@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Histori Transaksi - SITTA Universitas Terbuka</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div>
+            <div class="sidebar-header">
+                <h2>SITTA</h2>
+                <p class="sidebar-sub">Universitas Terbuka</p>
+            </div>
+            <ul class="nav-list">
+                <li><a href="dashboard.html">🏠 Dashboard</a></li>
+                <li><a href="stok.html">📚 Informasi Bahan Ajar</a></li>
+                <li><a href="tracking.html">🚚 Tracking Pengiriman</a></li>
+                <li><a href="laporan.html">📊 Laporan</a></li>
+                <li><a href="histori.html" class="active">🧾 Histori Transaksi</a></li>
+            </ul>
+        </div>
+        <button id="logoutBtn" class="logout-btn">Keluar</button>
+    </aside>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <header class="dashboard-header">
+            <div>
+                <h1 class="page-title">Histori Transaksi</h1>
+                <p id="greeting" class="greeting-text"></p>
+            </div>
+            <div class="user-box">
+                <div class="user-info" id="user-info"></div>
+            </div>
+        </header>
+
+        <main class="content">
+            <section class="intro-section">
+                <h2>Riwayat Transaksi Pengguna</h2>
+                <p>Berikut adalah daftar transaksi pengiriman bahan ajar yang pernah dilakukan oleh pengguna ini.</p>
+            </section>
+
+            <!-- Histori List -->
+            <div id="historyList" class="history-container"></div>
+
+            <!-- Jika Tidak Ada Data -->
+            <div id="noHistory" class="not-found hidden">
+                <p>⚠️ Belum ada histori transaksi untuk pengguna ini.</p>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2025 Universitas Terbuka — Sistem Informasi SITTA</p>
+        </footer>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+
+    <script>
+        // === Histori Transaksi ===
+        const userData = JSON.parse(localStorage.getItem("userLogin"));
+        const historyContainer = document.getElementById("historyList");
+        const noHistory = document.getElementById("noHistory");
+
+        if (userData) {
+            const historiUser = Object.values(dataTracking).filter(item => item.nama === userData.nama);
+
+            if (historiUser.length > 0) {
+                historiUser.forEach(item => {
+                    const card = document.createElement("div");
+                    card.classList.add("history-card");
+                    card.innerHTML = `
+            <div class="history-header">
+              <h3>Nomor DO: ${item.nomorDO}</h3>
+              <span class="status-badge ${item.status.replace(/\s+/g, '').toLowerCase()}">${item.status}</span>
+            </div>
+            <p><strong>Ekspedisi:</strong> ${item.ekspedisi}</p>
+            <p><strong>Tanggal Kirim:</strong> ${item.tanggalKirim}</p>
+            <p><strong>Paket:</strong> ${item.paket}</p>
+            <p><strong>Total:</strong> ${item.total}</p>
+            <h4>Riwayat Perjalanan:</h4>
+            <ul class="timeline-list">
+              ${item.perjalanan.map(p => `
+                <li>
+                  <div class="timeline-item">
+                    <span class="timeline-time">${p.waktu}</span>
+                    <p class="timeline-text">${p.keterangan}</p>
+                  </div>
+                </li>`).join("")}
+            </ul>
+          `;
+                    historyContainer.appendChild(card);
+                });
+            } else {
+                noHistory.classList.remove("hidden");
+            }
+        } else {
+            noHistory.classList.remove("hidden");
+        }
+    </script>
+</body>
+
+</html>

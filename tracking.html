@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tracking Pengiriman - SITTA</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div>
+            <div class="sidebar-header">
+                <h2>SITTA</h2>
+                <p class="sidebar-sub">Universitas Terbuka</p>
+            </div>
+            <ul class="nav-list">
+                <li><a href="dashboard.html">🏠 Dashboard</a></li>
+                <li><a href="stok.html">📚 Informasi Bahan Ajar</a></li>
+                <li><a href="tracking.html" class="active">🚚 Tracking Pengiriman</a></li>
+                <li><a href="laporan.html">📊 Laporan</a></li>
+                <li><a href="histori.html">🧾 Histori Transaksi</a></li>
+            </ul>
+        </div>
+        <button id="logoutBtn" class="logout-btn">Keluar</button>
+    </aside>
+
+    <div class="main-container">
+        <header class="dashboard-header">
+            <div>
+                <h1 class="page-title">Tracking Pengiriman</h1>
+                <p id="greeting" class="greeting-text"></p>
+            </div>
+            <div class="user-box">
+                <div class="user-info" id="user-info"></div>
+            </div>
+        </header>
+
+        <main class="content">
+            <section class="intro-section">
+                <h2>Pelacakan Pengiriman Bahan Ajar</h2>
+                <p>Masukkan nomor DO untuk melihat status pengiriman.</p>
+            </section>
+
+            <div class="tracking-form">
+                <input type="text" id="nomorDO" placeholder="Masukkan Nomor DO (misal: 2023001234)" />
+                <button id="btnTracking" class="btn-primary">Lacak Sekarang</button>
+            </div>
+
+            <div id="trackingResult" class="tracking-result hidden">
+                <div class="tracking-info">
+                    <h3>📦 Detail Pengiriman</h3>
+                    <table class="tracking-table">
+                        <tbody>
+                            <tr>
+                                <th>Nomor DO</th>
+                                <td id="doNumber"></td>
+                            </tr>
+                            <tr>
+                                <th>Nama Penerima</th>
+                                <td id="doNama"></td>
+                            </tr>
+                            <tr>
+                                <th>Status</th>
+                                <td id="doStatus"></td>
+                            </tr>
+                            <tr>
+                                <th>Ekspedisi</th>
+                                <td id="doEkspedisi"></td>
+                            </tr>
+                            <tr>
+                                <th>Tanggal Kirim</th>
+                                <td id="doTanggal"></td>
+                            </tr>
+                            <tr>
+                                <th>Paket</th>
+                                <td id="doPaket"></td>
+                            </tr>
+                            <tr>
+                                <th>Total</th>
+                                <td id="doTotal"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="tracking-timeline">
+                    <h3>🕒 Riwayat Perjalanan</h3>
+                    <ul id="timelineList" class="timeline-list"></ul>
+                </div>
+            </div>
+
+            <div id="notFound" class="not-found hidden">
+                <p>❌ Nomor DO tidak ditemukan. Pastikan Anda memasukkan nomor dengan benar.</p>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2025 Universitas Terbuka — Sistem Informasi SITTA</p>
+        </footer>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+
+    <script>
+        document.getElementById("btnTracking").addEventListener("click", function () {
+            const nomorDO = document.getElementById("nomorDO").value.trim();
+            const data = dataTracking[nomorDO];
+            const resultBox = document.getElementById("trackingResult");
+            const notFound = document.getElementById("notFound");
+
+            if (data) {
+                document.getElementById("doNumber").textContent = data.nomorDO;
+                document.getElementById("doNama").textContent = data.nama;
+                document.getElementById("doStatus").textContent = data.status;
+                document.getElementById("doEkspedisi").textContent = data.ekspedisi;
+                document.getElementById("doTanggal").textContent = data.tanggalKirim;
+                document.getElementById("doPaket").textContent = data.paket;
+                document.getElementById("doTotal").textContent = data.total;
+
+                const list = document.getElementById("timelineList");
+                list.innerHTML = "";
+                data.perjalanan.forEach(item => {
+                    const li = document.createElement("li");
+                    li.innerHTML = `<div class="timeline-item"><span class="timeline-time">${item.waktu}</span><p class="timeline-text">${item.keterangan}</p></div>`;
+                    list.appendChild(li);
+                });
+
+                resultBox.classList.remove("hidden");
+                notFound.classList.add("hidden");
+            } else {
+                resultBox.classList.add("hidden");
+                notFound.classList.remove("hidden");
+            }
+        });
+    </script>
+</body>
+
+</html>

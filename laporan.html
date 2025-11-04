@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Laporan - SITTA Universitas Terbuka</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div>
+            <div class="sidebar-header">
+                <h2>SITTA</h2>
+                <p class="sidebar-sub">Universitas Terbuka</p>
+            </div>
+            <ul class="nav-list">
+                <li><a href="dashboard.html">🏠 Dashboard</a></li>
+                <li><a href="stok.html">📚 Informasi Bahan Ajar</a></li>
+                <li><a href="tracking.html">🚚 Tracking Pengiriman</a></li>
+                <li><a href="laporan.html" class="active">📊 Laporan</a></li>
+                <li><a href="histori.html">🧾 Histori Transaksi</a></li>
+            </ul>
+        </div>
+        <button id="logoutBtn" class="logout-btn">Keluar</button>
+    </aside>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <header class="dashboard-header">
+            <div>
+                <h1 class="page-title">Laporan SITTA</h1>
+                <p id="greeting" class="greeting-text"></p>
+            </div>
+            <div class="user-box">
+                <div class="user-info" id="user-info"></div>
+            </div>
+        </header>
+
+        <main class="content">
+            <section class="intro-section">
+                <h2>Monitoring & Rekap Bahan Ajar</h2>
+                <p>Pantau progres DO dan rekap stok bahan ajar di seluruh UPBJJ-UT.</p>
+            </section>
+
+            <!-- Tabs -->
+            <div class="tab-container">
+                <button class="tab-button active" data-tab="tab1">📦 Monitoring Progress DO</button>
+                <button class="tab-button" data-tab="tab2">📚 Rekap Bahan Ajar</button>
+            </div>
+
+            <!-- Tab 1: Monitoring DO -->
+            <div id="tab1" class="tab-content active">
+                <h3>Monitoring Progress DO Bahan Ajar</h3>
+                <table class="report-table">
+                    <thead>
+                        <tr>
+                            <th>Nomor DO</th>
+                            <th>Nama Penerima</th>
+                            <th>Status</th>
+                            <th>Ekspedisi</th>
+                            <th>Tanggal Kirim</th>
+                            <th>Paket</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableDO"></tbody>
+                </table>
+            </div>
+
+            <!-- Tab 2: Rekap Bahan Ajar -->
+            <div id="tab2" class="tab-content">
+                <h3>Rekap Bahan Ajar</h3>
+                <table class="report-table">
+                    <thead>
+                        <tr>
+                            <th>Kode Lokasi</th>
+                            <th>Kode Barang</th>
+                            <th>Nama Barang</th>
+                            <th>Jenis Barang</th>
+                            <th>Edisi</th>
+                            <th>Stok</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableRekap"></tbody>
+                </table>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2025 Universitas Terbuka — Sistem Informasi SITTA</p>
+        </footer>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+
+    <script>
+        // === Render Monitoring DO ===
+        const tableDO = document.getElementById("tableDO");
+        for (const key in dataTracking) {
+            const item = dataTracking[key];
+            const row = document.createElement("tr");
+            row.innerHTML = `
+        <td>${item.nomorDO}</td>
+        <td>${item.nama}</td>
+        <td>${item.status}</td>
+        <td>${item.ekspedisi}</td>
+        <td>${item.tanggalKirim}</td>
+        <td>${item.paket}</td>
+        <td>${item.total}</td>
+      `;
+            tableDO.appendChild(row);
+        }
+
+        // === Render Rekap Bahan Ajar ===
+        const tableRekap = document.getElementById("tableRekap");
+        dataBahanAjar.forEach(item => {
+            const row = document.createElement("tr");
+            row.innerHTML = `
+        <td>${item.kodeLokasi}</td>
+        <td>${item.kodeBarang}</td>
+        <td>${item.namaBarang}</td>
+        <td>${item.jenisBarang}</td>
+        <td>${item.edisi}</td>
+        <td>${item.stok}</td>
+      `;
+            tableRekap.appendChild(row);
+        });
+
+        // === Tab Switching ===
+        const tabs = document.querySelectorAll(".tab-button");
+        const contents = document.querySelectorAll(".tab-content");
+
+        tabs.forEach(tab => {
+            tab.addEventListener("click", () => {
+                tabs.forEach(btn => btn.classList.remove("active"));
+                contents.forEach(c => c.classList.remove("active"));
+                tab.classList.add("active");
+                document.getElementById(tab.dataset.tab).classList.add("active");
+            });
+        });
+    </script>
+</body>
+
+</html>

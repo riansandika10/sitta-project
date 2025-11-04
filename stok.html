@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Informasi Bahan Ajar - SITTA</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div>
+            <div class="sidebar-header">
+                <h2>SITTA</h2>
+                <p class="sidebar-sub">Universitas Terbuka</p>
+            </div>
+            <ul class="nav-list">
+                <li><a href="dashboard.html">🏠 Dashboard</a></li>
+                <li><a href="stok.html" class="active">📚 Informasi Bahan Ajar</a></li>
+                <li><a href="tracking.html">🚚 Tracking Pengiriman</a></li>
+                <li><a href="laporan.html">📊 Laporan</a></li>
+                <li><a href="histori.html">🧾 Histori Transaksi</a></li>
+            </ul>
+        </div>
+        <button id="logoutBtn" class="logout-btn">Keluar</button>
+    </aside>
+
+    <div class="main-container">
+        <header class="dashboard-header">
+            <div>
+                <h1 class="page-title">Informasi Bahan Ajar</h1>
+                <p id="greeting" class="greeting-text"></p>
+            </div>
+            <div class="user-box">
+                <div class="user-info" id="user-info"></div>
+            </div>
+        </header>
+
+        <main class="content">
+            <section class="intro-section">
+                <h2>Daftar Ketersediaan Bahan Ajar</h2>
+                <p>Berikut adalah daftar stok bahan ajar dari berbagai lokasi UPBJJ-UT.</p>
+            </section>
+
+            <div class="filter-box">
+                <input type="text" id="searchInput" placeholder="Cari berdasarkan nama atau kode bahan ajar..." />
+            </div>
+
+            <div id="stokList" class="stok-grid"></div>
+
+            <div id="stokNotFound" class="not-found hidden">
+                <p>❌ Bahan ajar tidak ditemukan. Coba kata kunci lain.</p>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2025 Universitas Terbuka — Sistem Informasi SITTA</p>
+        </footer>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+
+    <script>
+        // === Render Data Bahan Ajar ===
+        const stokContainer = document.getElementById("stokList");
+        const searchInput = document.getElementById("searchInput");
+        const notFoundBox = document.getElementById("stokNotFound");
+
+        function renderStok(data) {
+            stokContainer.innerHTML = "";
+            data.forEach(item => {
+                const card = document.createElement("div");
+                card.classList.add("stok-card");
+                card.innerHTML = `
+          <img src="${item.cover}" alt="${item.namaBarang}" class="stok-cover" />
+          <div class="stok-info">
+            <h3>${item.namaBarang}</h3>
+            <p><strong>Kode:</strong> ${item.kodeBarang}</p>
+            <p><strong>Lokasi:</strong> ${item.kodeLokasi}</p>
+            <p><strong>Jenis:</strong> ${item.jenisBarang}</p>
+            <p><strong>Edisi:</strong> ${item.edisi}</p>
+            <p class="stok-jumlah">📦 Stok: ${item.stok}</p>
+          </div>
+        `;
+                stokContainer.appendChild(card);
+            });
+        }
+
+        renderStok(dataBahanAjar);
+
+        searchInput.addEventListener("input", function () {
+            const keyword = this.value.toLowerCase();
+            const filtered = dataBahanAjar.filter(item =>
+                item.namaBarang.toLowerCase().includes(keyword) ||
+                item.kodeBarang.toLowerCase().includes(keyword)
+            );
+
+            if (filtered.length > 0) {
+                renderStok(filtered);
+                notFoundBox.classList.add("hidden");
+            } else {
+                stokContainer.innerHTML = "";
+                notFoundBox.classList.remove("hidden");
+            }
+        });
+    </script>
+</body>
+
+</html>

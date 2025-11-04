@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - SITTA Universitas Terbuka</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="dark-theme">
+
+  <main class="login-wrapper">
+    <div class="login-container">
+      <img src="img/logo-sitta.png" alt="Logo SITTA" class="login-logo" />
+      <h1 class="app-title">SITTA</h1>
+      <p class="subtitle">Sistem Pemesanan Bahan Ajar Universitas Terbuka</p>
+
+      <form id="loginForm" class="login-form">
+        <div class="form-group">
+          <input type="email" id="email" placeholder="Email" required />
+        </div>
+        <div class="form-group">
+          <input type="password" id="password" placeholder="Password" required />
+        </div>
+        <div class="form-group">
+          <button type="submit" class="btn-primary">Login</button>
+        </div>
+      </form>
+
+      <div class="extra-links">
+        <button id="btnLupa" class="btn-link">Lupa Password?</button>
+        <button id="btnDaftar" class="btn-link">Daftar Akun</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal Lupa Password -->
+  <div id="modalLupa" class="modal">
+    <div class="modal-content">
+      <span class="close" data-close="modalLupa">&times;</span>
+      <h2>Lupa Password</h2>
+      <p>Silakan hubungi admin UT untuk reset password Anda.</p>
+    </div>
+  </div>
+
+  <!-- Modal Daftar -->
+  <div id="modalDaftar" class="modal">
+    <div class="modal-content">
+      <span class="close" data-close="modalDaftar">&times;</span>
+      <h2>Form Pendaftaran</h2>
+      <input type="text" placeholder="Nama Lengkap" />
+      <input type="email" placeholder="Email UT" />
+      <input type="password" placeholder="Password" />
+      <button class="btn-primary">Daftar</button>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>
